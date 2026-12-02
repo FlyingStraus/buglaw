@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>selftest</title>
+<iframe id="f" src="../index.html" style="width:1280px;height:800px;border:0"></iframe>
+<pre id="out">running</pre>
+<script>
+var log=[]; function ok(name,cond){ log.push((cond?'PASS ':'FAIL ')+name); }
+function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+document.getElementById('f').onload = async function(){
+  try {
+    var w=this.contentWindow, d=w.document;
+    var scrolly=d.getElementById('scrolly'), total=scrolly.offsetHeight - w.innerHeight;
+    var caps=[...d.querySelectorAll('.caption')];
+    w.scrollTo(0,0); w.dispatchEvent(new Event('scroll')); w.dispatchEvent(new Event('resize')); await wait(500);
+    ok('hero caption on at top', caps[0].classList.contains('on'));
+    ok('placeholder mode', d.body.classList.contains('is-placeholder'));
+    w.scrollTo(0,total*0.45); w.dispatchEvent(new Event('scroll')); w.dispatchEvent(new Event('resize')); await wait(500);
+    ok('line 1 on at 45%', caps[1].classList.contains('on') && !caps[0].classList.contains('on'));
+    ok('line 1 text', caps[1].textContent==='Every report deserves a fair trial.');
+    w.scrollTo(0,total*0.8); w.dispatchEvent(new Event('scroll')); w.dispatchEvent(new Event('resize')); await wait(500);
+    ok('line 2 on at 80%', caps[2].classList.contains('on'));
+    var book=d.getElementById('book');
+    book.querySelector('.seal').click(); await wait(200);
+    ok('empty form blocked', d.getElementById('form-error').textContent.length>0 && !book.hidden);
+    var v={platform:'Immunefi',program:'Test program',report:'https://example.org/r/1',decision:'Downgraded',fair:'High, $10k',contact:'test@example.org'};
+    Object.keys(v).forEach(k=>book.querySelector('[name='+k+']').value=v[k]);
+    book.querySelector('.seal').click(); await wait(1800);
+    ok('book hidden after seal', book.hidden===true);
+    ok('sealed shown', d.getElementById('sealed').hidden===false);
+    ok('demo note shown', d.getElementById('demo-note').hidden===false);
+  } catch(e){ log.push('ERROR '+e); }
+  document.getElementById('out').textContent=log.join('\n');
+};
+</script>

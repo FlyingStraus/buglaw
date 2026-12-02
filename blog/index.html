@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — BugLaw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../index.html">BUGLAW</a>
+    <a class="back" href="../index.html">Back</a>
+  </header>
+  <main>
+    <h1>Blog</h1>
+    <ol class="posts" id="posts"></ol>
+    <p class="empty" id="empty" hidden>No posts yet.</p>
+  </main>
+  <script src="posts.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById('posts');
+      var posts = (window.BUGLAW_POSTS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      if (!posts.length) { document.getElementById('empty').hidden = false; return; }
+      posts.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a'); a.href = p.url; a.textContent = p.title;
+        var t = document.createElement('time'); t.dateTime = p.date;
+        t.textContent = new Date(p.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', day: 'numeric' });
+        li.appendChild(a); li.appendChild(t); list.appendChild(li);
+      });
+    })();
+  </script>
+<!-- View tracker: GoatCounter (no cookies, no IPs stored; doesn't count localhost). Same account as the portfolio site. -->
+<script data-goatcounter="https://flyingstraus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

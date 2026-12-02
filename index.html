@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BugLaw</title>
+  <meta name="description" content="Your bug was valid. Get paid. BugLaw represents security researchers in disputes over bug bounty reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="BugLaw — Your bug was valid. Get paid.">
+  <meta property="og:description" content="Every report deserves a fair trial. BugLaw represents security researchers in bug bounty disputes.">
+  <meta name="theme-color" content="#050505">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="BugLaw home">BUGLAW</a>
+    <a class="toplink" href="blog/index.html">Blog</a>
+  </header>
+
+  <!-- The scroll animation: the stage sticks while the section scrolls past. -->
+  <section class="scrolly" id="scrolly" aria-label="Introduction">
+    <div class="stage">
+      <canvas id="media-canvas" aria-hidden="true"></canvas>
+      <video id="media-video" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="fog" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <p class="placeholder-note" id="placeholder-note">scroll animation goes here</p>
+
+      <div class="caption caption-hero" data-index="0">
+        <h1>
+          <span class="line">Your bug was valid. <span class="redact" aria-hidden="true">they said no</span></span>
+          <span class="line"><span class="redact" aria-hidden="true">no payout</span> Get paid.</span>
+        </h1>
+      </div>
+      <p class="caption caption-line" data-index="1"></p>
+      <p class="caption caption-line" data-index="2"></p>
+
+      <div class="scroll-hint" id="scroll-hint"><span>Scroll</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- The open book is the form. -->
+  <section class="case" id="case" aria-label="Open a case">
+    <form class="book" id="book" novalidate>
+      <div class="page page-left">
+        <label class="field"><span>Platform</span>
+          <input name="platform" type="text" autocomplete="off" placeholder="Immunefi, HackenProof..."></label>
+        <label class="field"><span>Program</span>
+          <input name="program" type="text" autocomplete="off" placeholder="Project or program name"></label>
+        <label class="field"><span>Link to your report</span>
+          <input name="report" type="text" autocomplete="off" placeholder="https://"></label>
+      </div>
+      <div class="spine" aria-hidden="true"></div>
+      <div class="page page-right">
+        <label class="field"><span>What they decided</span>
+          <input name="decision" type="text" autocomplete="off" placeholder="Downgraded, out of scope, unpaid..."></label>
+        <label class="field"><span>What you think is fair</span>
+          <input name="fair" type="text" autocomplete="off" placeholder="Severity and reward you expect"></label>
+        <label class="field"><span>How to reach you</span>
+          <input name="contact" type="text" autocomplete="off" placeholder="Email or Telegram" required></label>
+        <button class="seal" type="submit" aria-label="Seal case and send">
+          <span>Seal<br>case</span>
+        </button>
+      </div>
+      <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
+    </form>
+
+    <div class="sealed" id="sealed" hidden>
+      <div class="sealed-book" id="sealed-book">
+        <div class="wax"><span>CASE<br>OPENED</span></div>
+      </div>
+      <p class="sealed-text">We&rsquo;ll answer within 24 hours.</p>
+      <p class="demo-note" id="tg-note" hidden>Telegram opened with your case. Press Send there to deliver it.</p>
+      <p class="demo-note" id="demo-note" hidden>Demo mode: this form isn&rsquo;t connected yet, so nothing was sent.</p>
+    </div>
+  </section>
+
+  <section class="direct" aria-label="Message directly">
+    <p>Rather talk first? <a href="https://t.me/Straus_fm" target="_blank" rel="noopener" id="tg-direct">Message directly on Telegram &rarr;</a></p>
+  </section>
+
+  <footer class="footer">
+    <span>BugLaw — fair trials for security researchers.</span>
+  </footer>
+
+  <script src="config.js?v=17"></script>
+  <script src="assets/js/app.js?v=17"></script>
+<!-- View tracker: GoatCounter (no cookies, no IPs stored; doesn't count localhost). Same account as the portfolio site. -->
+<script data-goatcounter="https://flyingstraus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
