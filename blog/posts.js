@@ -2,4 +2,5 @@
    { title: 'Post title', date: '2026-10-20', url: 'posts/my-post.html' }
    Each post is a file in blog/posts/ (copy posts/_template.html). */
 window.BUGLAW_POSTS = [
+  { title: 'Closed as a duplicate of a known issue? Check what your report added.', date: '2026-12-12', url: 'posts/closed-as-known-issue.html' },
 ];
