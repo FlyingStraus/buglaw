@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You can crash a node. That is not a chain halt. — BugLaw</title>
+  <meta name="description" content="Why a report about a bug that crashes a blockchain node gets closed, and what to put in your first report.">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <header class="bar"><a class="brand" href="../../index.html">BUGLAW</a><a class="back" href="../index.html">Back</a></header>
+  <main class="post">
+    <nav class="toc" aria-label="Contents">
+      <div class="head">Contents</div>
+      <ol>
+        <li><a href="#s1">An imaginary situation</a></li>
+        <li><a href="#s2">Why the number of public nodes is not enough</a></li>
+        <li><a href="#s3">What to put in your first report</a></li>
+        <li><a href="#s4">Every program is different</a></li>
+      </ol>
+    </nav>
+    <article>
+      <h1>You can crash a node. That is not a chain halt.</h1>
+      <p class="meta">2026-12-15</p>
+
+      <p>You find a bug that crashes a blockchain node. You report it, and the project closes it because the impact is missing. Here is how that happens, and what to put in your first report.</p>
+      <p>The situation below is imaginary, and this article is my own opinion.</p>
+
+      <h2 id="s1">An imaginary situation</h2>
+      <p>You submit a report: "I can crash any node with one call."</p>
+      <p>The project closes it. They say the report does not have enough information to show that crashing one node will cause a chain halt. That is valid.</p>
+      <p>You push back. You find a public list of nodes and say that you can crash all 600 public nodes in one go, and that this will cause a chain halt.</p>
+      <p>You wait a month for an answer. Then the project replies: "Most of our nodes are private."</p>
+      <p>Now you are stuck. You cannot find the private nodes, so you have no counter-argument. You spent a month and got nothing.</p>
+
+      <h2 id="s2">Why the number of public nodes is not enough</h2>
+      <p>Crashing one node does not mean a chain halt. Crashing many public nodes may not mean it either.</p>
+      <p>On proof-of-stake chains, a halt usually depends on the voting power of the validators, not on the number of nodes. A public node is often not a validator.</p>
+      <p>The limit is also different for each chain. On some chains, blocks stop when one third of the voting power is offline. On others, finality stops but the chain continues to produce blocks.</p>
+
+      <h2 id="s3">What to put in your first report</h2>
+      <p>Now your report shows a crash without a chain halt. So it is super important to include this in your first report:</p>
+      <ul>
+        <li>The impact you claim, as the program's rules describe it.</li>
+        <li>The total number of nodes, with as much proof as you can find. Add links to documentation or other public information that shows how many nodes are affected in total.</li>
+        <li>How a chain halt can happen on this specific blockchain, and how your bug can cause it.</li>
+        <li>Proof from a local or private setup. Do not do any tests on mainnet or public testnets.</li>
+      </ul>
+      <p><strong>Your first report has to be as juicy as possible. Include all the information you have from the start, not after the report is closed.</strong> If you try to prove something else in the follow-ups, it will take you a long time.</p>
+
+      <h2 id="s4">Every program is different</h2>
+      <p>Every bug bounty program and platform is built differently, and different rules can apply.</p>
+      <p>If your node crash report was closed and you have questions, feel free to DM me on Telegram (<a href="https://t.me/Straus_fm">t.me/Straus_fm</a>) or send me a message with the form below.</p>
+
+      <p class="cta"><a href="../../index.html#case">Send a message</a></p>
+
+      <p>I am not affiliated with Immunefi.</p>
+    </article>
+    <div class="spacer"></div>
+  </main>
+  <aside class="ask"><p>Node crash report closed? Ask me a question.</p><a href="../../index.html#case">Send a message</a></aside>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.toc a');
+      if (!('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '0px 0px -70% 0px' });
+      document.querySelectorAll('article h2[id]').forEach(function (h) { obs.observe(h); });
+    })();
+  </script>
+<!-- View tracker: GoatCounter (no cookies, no IPs stored; doesn't count localhost). Same account as the portfolio site. -->
+<script data-goatcounter="https://flyingstraus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
